@@ -1,0 +1,31 @@
+POST http://localhost:3000/api/user/register
+Content-Type: application/json
+
+{
+    "name":"posh",
+    "email":"posh@gmail.com",
+    "password":"poshhh678"
+}
+###
+
+POST http://localhost:3000/api/user/login
+Content-Type: application/json
+
+{
+    "email":"posh@gmail.com",
+    "password":"poshhh678"
+}
+
+###
+POST http://localhost:3000/api/order/status 
+Content-Type: application/json
+
+{
+    "orderId" : "69da7b3b315721cc53172c23",
+    "status" : "out for delivery"
+}
+
+###
+GET http://localhost:3000/api/order/list
+
+
