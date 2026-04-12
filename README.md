@@ -6,6 +6,12 @@ This repository contains a complete food ordering platform with three apps:
 2. Admin dashboard (React + Vite)
 3. Backend API server (Node.js + Express + MongoDB + Stripe)
 
+## Project Description
+
+This project is a full stack food delivery application where customers can browse a menu, add items to cart, authenticate, and place orders through a Stripe-powered checkout flow. It also includes an admin dashboard for restaurant-side operations such as adding and removing menu items, viewing incoming orders, and updating delivery status.
+
+The system is split into independent frontend, admin, and backend services so each part can be developed and deployed separately. The backend exposes REST APIs, manages authentication with JWT, stores data in MongoDB, and serves uploaded food images.
+
 ## Tech Stack
 
 - Frontend: React, React Router, Axios, React Hook Form, React Icons
