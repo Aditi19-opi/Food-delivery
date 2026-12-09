@@ -1,51 +1,184 @@
-.order-item {
-    display: grid;
-    grid-template-columns: 0.5fr 2fr 1fr 1fr 1fr;
-    align-items: start;
-    gap: 30px;
-    border: 1px solid tomato;
-    padding: 20px;
-    margin: 30px 0;
-    font-size: 14px;
-    color: #505050;
+.order-page {
+  animation: fadeUp 0.35s var(--ease-out-expo);
 }
 
-.order-item-food, .order-item-name {
-    font-weight: 600;
+.order-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.order-empty-card {
+  padding: 48px 20px;
+  text-align: center;
+  background: var(--bg-surface);
+  border: 1px dashed var(--border-medium);
+  border-radius: var(--radius-lg);
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.order-item {
+  display: grid;
+  grid-template-columns: 54px 2.2fr 0.6fr 0.8fr 185px;
+  align-items: start;
+  gap: 20px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 20px 22px;
+  font-size: 14px;
+  color: var(--text-secondary);
+  box-shadow: var(--shadow-xs);
+  transition: box-shadow var(--dur-fast) ease, border-color var(--dur-fast) ease;
+}
+
+.order-item:hover {
+  box-shadow: var(--shadow-sm);
+  border-color: var(--border-medium);
+}
+
+.order-parcel-tile {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: var(--brand-primary-soft);
+  display: grid;
+  place-items: center;
+}
+
+.order-parcel-tile img {
+  width: 28px;
+  height: auto;
+}
+
+.order-id-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.order-id-tag {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--bg-surface-muted);
+  color: var(--text-primary);
+}
+
+.order-pill {
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.order-pill.is-processing {
+  background: var(--accent-amber-soft);
+  color: var(--accent-amber);
+}
+
+.order-pill.is-transit {
+  background: var(--accent-blue-soft);
+  color: var(--accent-blue);
+}
+
+.order-pill.is-delivered {
+  background: var(--accent-herb-soft);
+  color: var(--accent-herb);
+}
+
+.order-item-food {
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.45;
 }
 
 .order-item-name {
-    margin-top: 30px;
-    margin-bottom: 5px;
+  margin-top: 12px;
+  margin-bottom: 3px;
+  font-weight: 700;
+  color: var(--text-primary);
 }
 
 .order-item-address {
-    margin-bottom: 10px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+}
+
+.order-item-phone {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.order-metric-col {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.order-metric-col span {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.order-metric-col strong {
+  font-size: 15px;
+  color: var(--text-primary);
+}
+
+.order-amount-val {
+  font-family: var(--font-mono);
+}
+
+.status-select-label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.status-select-label span {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
 }
 
 .order-item select {
-    background-color: #ffe8e4;
-    border: 1px solid tomato;
-    width: max(10vw, 120px);
-    padding: 10px 5px;
-    border-radius: 4px;
-    outline: none;
-    cursor: pointer;
+  width: 100%;
+  background-color: var(--brand-primary-soft);
+  border: 1px solid rgba(232, 74, 39, 0.35);
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 9px 10px;
+  border-radius: 10px;
+  outline: none;
+  cursor: pointer;
+  transition: border-color var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
 }
 
-@media (max-width:1000px) {
-    .order-item {
-        font-size: 12px;
-        grid-template-columns: 0.5fr 2fr 1fr;
-        padding: 15px 8px;
-    }
+.order-item select:focus {
+  border-color: var(--brand-primary);
+  box-shadow: 0 0 0 3px var(--brand-primary-ring);
+}
 
-    .order-item select {
-        padding: 5px;
-        font-size: 12px;
-    }
+@media (max-width: 1040px) {
+  .order-item {
+    grid-template-columns: 52px 1fr;
+  }
 
-    .order-item img {
-        width: 40px;
-    }
+  .order-metric-col,
+  .order-action-col {
+    grid-column: 2;
+  }
 }

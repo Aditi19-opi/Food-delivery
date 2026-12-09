@@ -3,17 +3,7 @@ import userModel from "../models/userModel.js";
 import Stripe from "stripe";
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
-
-// const getOrder = async (req, res) => {
-//   try {
-//     let orderData = await orderModel.findById(req.body.userId);
-//     // let cartData = orderData.cartData;
-//     res.json({ success: true, orderData });
-//   } catch (error) {
-//     console.log(error);
-//     res.json({ success: false, message: "Error" });
-//   }
-// };
+// console.log(process.env.STRIPE_SECRET_KEY);
 
 // placing user order from frontend
 const placeOrder = async (req, res) => {
@@ -36,7 +26,7 @@ const placeOrder = async (req, res) => {
     });
     await newOrder.save();
     await userModel.findByIdAndUpdate(req.body.userId, { cartData: {} });
-    console.log(req.userId);
+    // console.log(req.userId);
 
     const line_item = req.body.items.map((item) => ({
       price_data: {

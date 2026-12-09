@@ -1,25 +1,90 @@
 .app-download {
-    margin: auto auto;
-    margin-top: 100px;
-    font-size: max(3vw, 20px);
-    text-align: center;
-    font-weight: 500;
+  margin-top: 72px;
+}
+
+.app-download-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  padding: clamp(28px, 5vw, 52px);
+  border-radius: var(--radius-xl);
+  background: linear-gradient(135deg, #fff5f0 0%, #f5ede4 100%);
+  border: 1px solid rgba(232, 74, 39, 0.14);
+  box-shadow: var(--shadow-sm);
+}
+
+.app-download-copy {
+  max-width: 560px;
+}
+
+.app-download-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brand-primary);
+  margin-bottom: 10px;
+}
+
+.app-download-copy h2 {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 600;
+  line-height: 1.18;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+}
+
+.app-download-copy p {
+  font-size: 15px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 18px;
+}
+
+.app-download-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.app-download-features span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid var(--border-subtle);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
 }
 
 .app-download-platforms {
-    display: flex;
-    justify-content: center;
-    gap: max(2vw, 10px);
-    margin-top: 40px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
 }
 
 .app-download-platforms img {
-    width: max(30vw, 120px);
-    max-width: 180px;
-    transition:   1s;
-    cursor: pointer;
+  width: clamp(136px, 16vw, 172px);
+  height: auto;
+  cursor: pointer;
+  border-radius: 10px;
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform var(--dur-fast) var(--ease-spring),
+    box-shadow var(--dur-fast) ease;
 }
 
 .app-download-platforms img:hover {
-    transform: scale(1.15);
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: var(--shadow-md);
 }

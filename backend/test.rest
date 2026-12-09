@@ -26,6 +26,6 @@ Content-Type: application/json
 }
 
 ###
-GET http://localhost:3000/api/order/list
+GET http://localhost:3000/api/food/list
 
 

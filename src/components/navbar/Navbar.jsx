@@ -1,93 +1,217 @@
-import React, { useContext } from "react";
+import React, { useContext, useState } from "react";
 import "./Navbar.css";
 import { assets } from "../../assets/frontend_assets/assets";
-import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { StoreContext } from "../context/StoreContext";
+import {
+  FiShoppingBag,
+  FiUser,
+  FiLogOut,
+  FiPackage,
+  FiMenu,
+  FiX,
+  FiChevronDown,
+} from "react-icons/fi";
 
 const Navbar = ({ setshowLogin }) => {
   const [menu, setmenu] = useState("home");
-  const { getTotalCartAmount, token, settoken } = useContext(StoreContext);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const { getTotalCartAmount, cartItem, token, settoken } =
+    useContext(StoreContext);
 
   const location = useLocation();
-  const navigate = useNavigate;
+  const navigate = useNavigate();
+
+  const totalItems = Object.values(cartItem || {}).reduce(
+    (sum, qty) => sum + (qty > 0 ? qty : 0),
+    0
+  );
+  const hasItems = getTotalCartAmount() > 0 || totalItems > 0;
+  const showSectionLinks = !["/cart", "/order"].includes(location.pathname);
+
   const logOut = () => {
     localStorage.removeItem("token");
     settoken("");
+    setMobileOpen(false);
     navigate("/");
   };
-  return (
-    <>
-      <div className="navbar">
-        <Link to="/">
-          <img src={assets.logo} alt="" className="logo" />
-        </Link>
-        <ul className="navbar-menu">
-          {!["/cart", "/order"].includes(location.pathname) && (
-            <>
-              <Link
-                to="/"
-                onClick={() => setmenu("home")}
-                className={menu === "home" ? "active" : ""}
-              >
-                Home
-              </Link>
 
-              <a
-                href="#explore-menu"
-                onClick={() => setmenu("menu")}
-                className={menu === "menu" ? "active" : ""}
-              >
-                Menu
-              </a>
-              <a
-                href="#app-download"
-                onClick={() => setmenu("mobile app")}
-                className={menu === "mobile app" ? "active" : ""}
-              >
-                Mobile App
-              </a>
-              <a
-                href="#footer"
-                onClick={() => setmenu("contact us")}
-                className={menu === "contact us" ? "active" : ""}
-              >
-                Contact Us
-              </a>
-            </>
-          )}
-        </ul>
+  return (
+    <header className="navbar-shell">
+      <div className="navbar">
+        <div className="navbar-left">
+          <Link
+            to="/"
+            className="navbar-brand"
+            onClick={() => {
+              setmenu("home");
+              setMobileOpen(false);
+            }}
+          >
+            <img src={assets.logo} alt="Tomato" className="logo" />
+          </Link>
+        </div>
+
+        <nav aria-label="Primary">
+          <ul className="navbar-menu">
+            {showSectionLinks && (
+              <>
+                <li>
+                  <Link
+                    to="/"
+                    onClick={() => setmenu("home")}
+                    className={`nav-link ${menu === "home" ? "active" : ""}`}
+                  >
+                    Home
+                  </Link>
+                </li>
+                <li>
+                  <a
+                    href="#explore-menu"
+                    onClick={() => setmenu("menu")}
+                    className={`nav-link ${menu === "menu" ? "active" : ""}`}
+                  >
+                    Menu
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#app-download"
+                    onClick={() => setmenu("mobile app")}
+                    className={`nav-link ${menu === "mobile app" ? "active" : ""}`}
+                  >
+                    Mobile App
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#footer"
+                    onClick={() => setmenu("contact us")}
+                    className={`nav-link ${menu === "contact us" ? "active" : ""}`}
+                  >
+                    Contact Us
+                  </a>
+                </li>
+              </>
+            )}
+          </ul>
+        </nav>
+
         <div className="navbar-right">
-          <img src={assets.search_icon} alt="" />
-          <div className="navbar-search-icon">
-            <Link to="/cart">
-              <img src={assets.basket_icon} alt="" />
-            </Link>
-            <div className={getTotalCartAmount() === 0 ? "" : "dot"}></div>
-          </div>
+          <Link
+            to="/cart"
+            className={`navbar-cart-pill ${hasItems ? "has-items" : ""}`}
+            aria-label={`Shopping cart with ${totalItems} items`}
+          >
+            <FiShoppingBag className="nav-icon" />
+            <span className="cart-pill-label">Cart</span>
+            {totalItems > 0 && (
+              <span className="cart-count-badge tabular-nums">{totalItems}</span>
+            )}
+            <span className={getTotalCartAmount() === 0 ? "" : "dot"} />
+          </Link>
+
           {!token ? (
-            <button onClick={() => setshowLogin(true)}>Sign In</button>
+            <button
+              type="button"
+              className="navbar-signin-btn"
+              onClick={() => setshowLogin(true)}
+            >
+              Sign In
+            </button>
           ) : (
             <div className="navbar-profile">
-              <img src={assets.profile_icon} alt="" />
+              <button
+                type="button"
+                className="profile-trigger"
+                aria-label="Account menu"
+              >
+                <span className="profile-avatar">
+                  <FiUser />
+                </span>
+                <FiChevronDown className="profile-chevron" />
+              </button>
               <ul className="nav-profile-dropdown">
-                <Link to="/myorders">
-                  <li>
-                    <img src={assets.bag_icon} alt="" />
-                    <p>Orders</p>
-                  </li>
-                </Link>
-                <hr />
-                <li onClick={logOut}>
-                  <img src={assets.logout_icon} alt="" />
-                  <p>LogOut</p>
+                <li>
+                  <Link to="/myorders" className="dropdown-item">
+                    <FiPackage />
+                    <span>My Orders</span>
+                  </Link>
+                </li>
+                <li className="dropdown-divider" aria-hidden="true" />
+                <li>
+                  <button
+                    type="button"
+                    className="dropdown-item danger"
+                    onClick={logOut}
+                  >
+                    <FiLogOut />
+                    <span>Log Out</span>
+                  </button>
                 </li>
               </ul>
             </div>
           )}
+
+          {showSectionLinks && (
+            <button
+              type="button"
+              className="mobile-menu-toggle"
+              aria-label={mobileOpen ? "Close menu" : "Open menu"}
+              aria-expanded={mobileOpen}
+              onClick={() => setMobileOpen((prev) => !prev)}
+            >
+              {mobileOpen ? <FiX /> : <FiMenu />}
+            </button>
+          )}
         </div>
       </div>
-    </>
+
+      {showSectionLinks && mobileOpen && (
+        <div className="mobile-drawer">
+          <Link
+            to="/"
+            onClick={() => {
+              setmenu("home");
+              setMobileOpen(false);
+            }}
+            className={menu === "home" ? "active" : ""}
+          >
+            Home
+          </Link>
+          <a
+            href="#explore-menu"
+            onClick={() => {
+              setmenu("menu");
+              setMobileOpen(false);
+            }}
+            className={menu === "menu" ? "active" : ""}
+          >
+            Menu
+          </a>
+          <a
+            href="#app-download"
+            onClick={() => {
+              setmenu("mobile app");
+              setMobileOpen(false);
+            }}
+            className={menu === "mobile app" ? "active" : ""}
+          >
+            Mobile App
+          </a>
+          <a
+            href="#footer"
+            onClick={() => {
+              setmenu("contact us");
+              setMobileOpen(false);
+            }}
+            className={menu === "contact us" ? "active" : ""}
+          >
+            Contact Us
+          </a>
+        </div>
+      )}
+    </header>
   );
 };
 

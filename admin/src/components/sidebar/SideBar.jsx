@@ -1,29 +1,45 @@
-import React from 'react'
-import './sidebar.css'
-import { assets } from '../../assets/assets'
-import { NavLink } from 'react-router-dom'
+import React from "react";
+import "./sidebar.css";
+import { NavLink } from "react-router-dom";
+import { ListIcon, PackageIcon, PlusCircleIcon } from "../Icons";
 
 const SideBar = () => {
   return (
-    <div className='sidebar'>
-      <div className="sidebar-options">
-        <NavLink to='/add' className="sidebar-option">
-            <img src={assets.add_icon} alt="" />
+    <aside className="sidebar" aria-label="Admin Navigation">
+      <div className="sidebar-section-label">Menu Management</div>
+      <nav className="sidebar-options">
+        <NavLink to="/add" className="sidebar-option">
+          <span className="sidebar-icon">
+            <PlusCircleIcon />
+          </span>
+          <div className="sidebar-text">
             <p>Add Items</p>
+            <span>Publish new dishes</span>
+          </div>
         </NavLink>
 
-        <NavLink to='/list' className="sidebar-option">
-            <img src={assets.order_icon} alt="" />
-            <p>Lists Items</p>
+        <NavLink to="/list" className="sidebar-option">
+          <span className="sidebar-icon">
+            <ListIcon />
+          </span>
+          <div className="sidebar-text">
+            <p>Menu Catalog</p>
+            <span>Browse &amp; remove</span>
+          </div>
         </NavLink>
-        
-        <NavLink to='/orders' className="sidebar-option">
-            <img src={assets.order_icon} alt="" />
+
+        <NavLink to="/orders" className="sidebar-option">
+          <span className="sidebar-icon">
+            <PackageIcon />
+          </span>
+          <div className="sidebar-text">
             <p>Orders</p>
+            <span>Track &amp; fulfill</span>
+          </div>
         </NavLink>
-      </div>  
-    </div>
-  )
-}
+      </nav>
+    </aside>
+  );
+};
 
-export default SideBar
+export default SideBar;
