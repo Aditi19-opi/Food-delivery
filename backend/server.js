@@ -1,3 +1,4 @@
+
 import express from "express";
 import cors from "cors";
 import { connectDB } from "./config/db.js";
@@ -9,9 +10,7 @@ import orderRouter from "./routes/orderRoute.js";
 
 // app config
 const app = express();
-const port = 3000;
-
-// start app after DB connection
+const port = process.env.PORT || 3000;
 
 // middleware
 app.use(express.json());
@@ -28,14 +27,18 @@ app.get("/", (req, res) => {
   res.send("hello");
 });
 
+// start app after DB connection
 const startServer = async () => {
   try {
     await connectDB();
-    app.listen(port, () => {
+
+    app.listen(port, "0.0.0.0", () => {
       console.log(`Server started on port ${port}`);
     });
+
   } catch (err) {
     console.error("Failed to start server:", err);
+    process.exit(1);
   }
 };
 
