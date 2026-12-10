@@ -1,21 +1,30 @@
-import { Link, Route, Routes } from "react-router-dom";
+import { Link, Route, Routes, useLocation } from "react-router-dom";
 import Navbar from "./components/navbar/Navbar";
 import Home from "./pages/home/Home";
 import Cart from "./pages/cart/Cart";
 import PlaceOrder from "./pages/placeorder/PlaceOrder";
 import Footerd from "./components/footer/Footerd";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import LoginPopup from "./components/loginpop/LoginPopup";
 import Verify from "./pages/verify/Verify";
 import Order from "./pages/myorder/Order";
 import { EmptyState } from "./components/ui/Reveal";
 import { FiCompass } from "react-icons/fi";
 
+const ScrollToTop = () => {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, [pathname]);
+  return null;
+};
+
 function App() {
   const [showLogin, setshowLogin] = useState(false);
 
   return (
     <>
+      <ScrollToTop />
       {showLogin ? <LoginPopup setshowLogin={setshowLogin} /> : <></>}
       <div className="app">
         <Navbar setshowLogin={setshowLogin} />
