@@ -1,7 +1,45 @@
 .explore-menu {
-  margin-top: 52px;
-  padding-bottom: 36px;
-  border-bottom: 1px solid var(--border-subtle);
+  margin-top: 56px;
+  padding: 32px;
+  border-radius: var(--radius-xl);
+  background: linear-gradient(180deg, #ffffff 0%, #faf6f1 100%);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-sm);
+}
+
+.explore-header-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.explore-scroll-arrows {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.explore-arrow-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--border-medium);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  cursor: pointer;
+  transition:
+    border-color var(--dur-fast) ease,
+    color var(--dur-fast) ease,
+    transform var(--dur-fast) var(--ease-spring);
+}
+
+.explore-arrow-btn:hover {
+  border-color: var(--brand-primary);
+  color: var(--brand-primary);
+  transform: translateY(-1px);
 }
 
 .explore-all-btn {
@@ -30,10 +68,27 @@
 }
 
 .explore-all-btn.active {
-  background: var(--brand-primary);
-  border-color: var(--brand-primary);
+  background: var(--text-primary);
+  border-color: var(--text-primary);
   color: #ffffff;
-  box-shadow: var(--shadow-brand);
+  box-shadow: var(--shadow-sm);
+}
+
+.explore-all-count {
+  padding: 1px 7px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.16);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.explore-all-btn:not(.active) .explore-all-count {
+  background: var(--bg-surface-muted);
+  color: var(--text-primary);
+}
+
+.explore-rail-wrap {
+  position: relative;
 }
 
 .explore-menu-list {
@@ -41,7 +96,7 @@
   align-items: stretch;
   gap: 14px;
   overflow-x: auto;
-  padding: 6px 2px 10px;
+  padding: 8px 2px 10px;
   scroll-snap-type: x proximity;
 }
 
@@ -50,39 +105,73 @@
 }
 
 .explore-menu-list-item {
-  flex: 1 0 112px;
-  max-width: 142px;
+  position: relative;
+  flex: 1 0 118px;
+  max-width: 148px;
   scroll-snap-align: start;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
-  padding: 14px 10px;
+  gap: 12px;
+  padding: 16px 10px 14px;
   border-radius: var(--radius-lg);
   border: 1px solid var(--border-subtle);
   background: var(--bg-surface);
   cursor: pointer;
   box-shadow: var(--shadow-xs);
   transition:
-    transform var(--dur-fast) var(--ease-spring),
+    transform var(--dur-base) var(--ease-out-expo),
     border-color var(--dur-fast) ease,
-    box-shadow var(--dur-fast) ease,
+    box-shadow var(--dur-base) var(--ease-out-expo),
     background-color var(--dur-fast) ease;
 }
 
 .explore-menu-list-item:hover {
-  transform: translateY(-4px);
-  border-color: rgba(232, 74, 39, 0.35);
+  transform: translateY(-5px);
+  border-color: rgba(232, 74, 39, 0.38);
   box-shadow: var(--shadow-md);
 }
 
+.explore-active-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--brand-primary);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  box-shadow: var(--shadow-brand);
+  animation: modalIn 0.22s var(--ease-spring);
+}
+
+.explore-img-stage {
+  position: relative;
+  padding: 4px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(232, 74, 39, 0.08) 0%, transparent 72%);
+  transition: background var(--dur-fast) ease;
+}
+
+.explore-menu-list-item:hover .explore-img-stage,
+.explore-menu-list-item.is-active .explore-img-stage {
+  background: radial-gradient(circle, rgba(232, 74, 39, 0.18) 0%, transparent 74%);
+}
+
 .explore-img-ring {
-  width: 78px;
-  height: 78px;
+  width: 82px;
+  height: 82px;
   border-radius: 50%;
   padding: 3px;
   border: 2px solid transparent;
-  transition: border-color var(--dur-fast) ease, transform var(--dur-fast) ease;
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-xs);
+  transition:
+    border-color var(--dur-fast) ease,
+    transform var(--dur-base) var(--ease-spring);
 }
 
 .explore-img-ring img {
@@ -91,26 +180,106 @@
   object-fit: cover;
   border-radius: 50%;
   display: block;
+  transition: transform var(--dur-base) var(--ease-out-expo);
+}
+
+.explore-menu-list-item:hover .explore-img-ring img {
+  transform: scale(1.06);
+}
+
+.explore-item-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
 }
 
 .explore-menu-list-item p {
   font-size: 14px;
-  font-weight: 600;
-  color: var(--text-secondary);
+  font-weight: 700;
+  color: var(--text-primary);
   transition: color var(--dur-fast) ease;
 }
 
+.explore-item-count {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
 .explore-menu-list-item.is-active {
-  background: var(--brand-primary-soft);
+  background: linear-gradient(180deg, #fff5f2 0%, #ffeae3 100%);
   border-color: var(--brand-primary);
   box-shadow: var(--shadow-sm);
+  transform: translateY(-3px);
 }
 
 .explore-menu-list-item.is-active .explore-img-ring {
   border-color: var(--brand-primary);
-  transform: scale(1.04);
+  transform: scale(1.05);
 }
 
 .explore-menu-list-item.is-active p {
   color: var(--brand-primary);
+}
+
+.explore-menu-list-item.is-active .explore-item-count {
+  color: #b4391c;
+}
+
+.explore-active-bar {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.explore-active-bar strong {
+  color: var(--brand-primary);
+}
+
+.explore-clear-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-medium);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+
+.explore-clear-chip:hover {
+  border-color: var(--brand-primary);
+  color: var(--brand-primary);
+}
+
+@media (max-width: 640px) {
+  .explore-menu {
+    padding: 22px 16px;
+    border-radius: var(--radius-lg);
+  }
+
+  .explore-scroll-arrows {
+    display: none;
+  }
+
+  .explore-menu-list-item {
+    flex: 0 0 108px;
+  }
+
+  .explore-img-ring {
+    width: 72px;
+    height: 72px;
+  }
 }
