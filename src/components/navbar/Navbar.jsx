@@ -11,16 +11,27 @@ import {
   FiMenu,
   FiX,
   FiChevronDown,
+  FiSearch,
 } from "react-icons/fi";
 
 const Navbar = ({ setshowLogin }) => {
   const [menu, setmenu] = useState("home");
   const [mobileOpen, setMobileOpen] = useState(false);
-  const { getTotalCartAmount, cartItem, token, settoken } =
+  const { getTotalCartAmount, cartItem, token, settoken, triggerSearchFocus } =
     useContext(StoreContext);
 
   const location = useLocation();
   const navigate = useNavigate();
+
+  const handleSearchJump = () => {
+    setMobileOpen(false);
+    if (location.pathname !== "/") {
+      navigate("/");
+      setTimeout(() => triggerSearchFocus(), 120);
+    } else {
+      triggerSearchFocus();
+    }
+  };
 
   const totalItems = Object.values(cartItem || {}).reduce(
     (sum, qty) => sum + (qty > 0 ? qty : 0),
@@ -98,6 +109,16 @@ const Navbar = ({ setshowLogin }) => {
         </nav>
 
         <div className="navbar-right">
+          <button
+            type="button"
+            className="navbar-search-btn"
+            onClick={handleSearchJump}
+            aria-label="Search dishes"
+            title="Search menu"
+          >
+            <FiSearch />
+          </button>
+
           <Link
             to="/cart"
             className={`navbar-cart-pill ${hasItems ? "has-items" : ""}`}

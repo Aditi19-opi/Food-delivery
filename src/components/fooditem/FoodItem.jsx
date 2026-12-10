@@ -2,11 +2,28 @@ import React, { useContext } from "react";
 import "./fooditem.css";
 import { assets } from "../../assets/frontend_assets/assets";
 import { StoreContext } from "../context/StoreContext";
-import { FiMinus, FiPlus } from "react-icons/fi";
+import { FiEye, FiHeart, FiMinus, FiPlus } from "react-icons/fi";
 
-const FoodItem = ({ id, name, price, description, image, category, index = 0 }) => {
-  const { cartItem, addToCart, removeFromCart, url } = useContext(StoreContext);
+const FoodItem = ({
+  id,
+  name,
+  price,
+  description,
+  image,
+  category,
+  index = 0,
+  onSelect,
+}) => {
+  const {
+    cartItem,
+    addToCart,
+    removeFromCart,
+    url,
+    isFavorite,
+    toggleFavorite,
+  } = useContext(StoreContext);
   const quantity = cartItem[id] || 0;
+  const favorited = isFavorite(id);
 
   const imgSrc = (() => {
     if (!image) return assets.logo;
@@ -21,8 +38,11 @@ const FoodItem = ({ id, name, price, description, image, category, index = 0 }) 
 
   return (
     <article
-      className={`food-item ${quantity > 0 ? "in-cart" : ""}`}
+      className={`food-item ${quantity > 0 ? "in-cart" : ""} ${
+        onSelect ? "is-clickable" : ""
+      }`}
       style={{ "--stagger": `${Math.min(index, 11) * 45}ms` }}
+      onClick={() => onSelect && onSelect()}
     >
       <div className="food-item-img-container">
         <img
@@ -37,18 +57,45 @@ const FoodItem = ({ id, name, price, description, image, category, index = 0 }) 
         />
         {category && <span className="food-category-chip">{category}</span>}
 
+        <button
+          type="button"
+          className={`fav-heart-btn ${favorited ? "is-saved" : ""}`}
+          onClick={(e) => {
+            e.stopPropagation();
+            toggleFavorite(id);
+          }}
+          aria-pressed={favorited}
+          aria-label={favorited ? `Remove ${name} from saved` : `Save ${name}`}
+          title={favorited ? "Saved to favorites" : "Save to favorites"}
+        >
+          <FiHeart />
+        </button>
+
+        {onSelect && (
+          <span className="quick-view-hint" aria-hidden="true">
+            <FiEye /> Quick View
+          </span>
+        )}
+
         {!quantity ? (
           <button
             type="button"
             className="add-pill-btn"
-            onClick={() => addToCart(id)}
+            onClick={(e) => {
+              e.stopPropagation();
+              addToCart(id);
+            }}
             aria-label={`Add ${name} to cart`}
           >
             <FiPlus />
             <span>Add</span>
           </button>
         ) : (
-          <div className="food-item-counter" aria-label={`Quantity of ${name}`}>
+          <div
+            className="food-item-counter"
+            aria-label={`Quantity of ${name}`}
+            onClick={(e) => e.stopPropagation()}
+          >
             <button
               type="button"
               className="counter-btn remove"
@@ -82,8 +129,10 @@ const FoodItem = ({ id, name, price, description, image, category, index = 0 }) 
             alt="Customer rating"
             className="food-rating-img"
           />
-          {quantity > 0 && (
+          {quantity > 0 ? (
             <span className="in-cart-indicator">In basket • {quantity}</span>
+          ) : (
+            favorited && <span className="saved-indicator">Saved</span>
           )}
         </div>
       </div>
