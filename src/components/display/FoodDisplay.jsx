@@ -68,9 +68,9 @@ const FoodDisplay = ({ category }) => {
             <span className="dish-count-pill tabular-nums">
               {filteredItems.length > 0
                 ? `Showing ${startIndex + 1}–${Math.min(
-                    startIndex + ITEMS_PER_PAGE,
-                    filteredItems.length
-                  )} of ${filteredItems.length}`
+                  startIndex + ITEMS_PER_PAGE,
+                  filteredItems.length
+                )} of ${filteredItems.length}`
                 : "0 dishes"}
             </span>
           )
@@ -82,7 +82,7 @@ const FoodDisplay = ({ category }) => {
           <EmptyState
             icon={<FiWifiOff />}
             title="Unable to load dishes"
-            description="Could not retrieve the menu from the API server at http://localhost:3000. Please ensure the backend server is running and refresh the page."
+            description={`Could not retrieve the menu from the API server at ${import.meta.env.VITE_API_URL}. Please ensure the backend server is running and refresh the page.`}
           />
         ) : (
           <FoodGridSkeleton count={8} />
@@ -133,9 +133,8 @@ const FoodDisplay = ({ category }) => {
                     <button
                       key={entry}
                       type="button"
-                      className={`pagination-page-btn tabular-nums ${
-                        entry === currentPage ? "active" : ""
-                      }`}
+                      className={`pagination-page-btn tabular-nums ${entry === currentPage ? "active" : ""
+                        }`}
                       onClick={() => goToPage(entry)}
                       aria-label={`Page ${entry}`}
                       aria-current={entry === currentPage ? "page" : undefined}

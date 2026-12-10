@@ -7,7 +7,7 @@ const StoreContextProvider = (props) => {
   const [food_list, setfood_list] = useState([]);
   const [cartItem, setcartItem] = useState({});
   const [token, settoken] = useState("");
-  const url = "http://localhost:3000";
+  const url = import.meta.env.VITE_API_URL;
 
   const addToCart = async (itemId) => {
     if (!cartItem[itemId]) {
@@ -56,8 +56,17 @@ const StoreContextProvider = (props) => {
   };
 
   const fetchFoodList = async () => {
-    const response = await axios.get(url + "/api/food/list");
-    setfood_list(response.data.data);
+    try {
+      console.log("Backend URL:", url);
+
+      const response = await axios.get(url + "/api/food/list");
+
+      console.log("Food API response:", response.data);
+
+      setfood_list(response.data.data);
+    } catch (error) {
+      console.error("Food API Error:", error);
+    }
   };
 
   const loadCartData = async (token) => {

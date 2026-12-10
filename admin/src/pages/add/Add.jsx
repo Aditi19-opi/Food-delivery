@@ -6,7 +6,7 @@ import { toast } from "react-toastify";
 import { UploadIcon } from "../../components/Icons";
 
 const Add = () => {
-  const url = "http://localhost:3000";
+  const url = import.meta.env.VITE_API_URL;
   const [image, setimage] = useState(null);
   const [data, setdata] = useState({
     name: "",

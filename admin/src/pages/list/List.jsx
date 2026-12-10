@@ -17,7 +17,7 @@ const ITEMS_PER_PAGE = 8;
 const List = () => {
   const [list, setlist] = useState([]);
   const [page, setPage] = useState(1);
-  const url = "http://localhost:3000";
+  const url = import.meta.env.VITE_API_URL;
 
   const fetchList = async () => {
     const response = await axios.get(`${url}/api/food/list`);
@@ -59,9 +59,9 @@ const List = () => {
   const avgPrice =
     list.length > 0
       ? (
-          list.reduce((sum, item) => sum + Number(item.price || 0), 0) /
-          list.length
-        ).toFixed(2)
+        list.reduce((sum, item) => sum + Number(item.price || 0), 0) /
+        list.length
+      ).toFixed(2)
       : "0.00";
 
   const totalPages = Math.max(1, Math.ceil(list.length / ITEMS_PER_PAGE));
@@ -181,9 +181,8 @@ const List = () => {
               <button
                 key={num}
                 type="button"
-                className={`admin-page-num tabular-nums ${
-                  num === currentPage ? "active" : ""
-                }`}
+                className={`admin-page-num tabular-nums ${num === currentPage ? "active" : ""
+                  }`}
                 onClick={() => setPage(num)}
                 aria-current={num === currentPage ? "page" : undefined}
               >
