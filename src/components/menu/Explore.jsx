@@ -25,12 +25,31 @@ const Explore = ({ category, setcategory }) => {
     return map;
   }, [food_list]);
 
-  const scrollRail = (direction) => {
-    if (!railRef.current) return;
-    railRef.current.scrollBy({
-      left: direction * 280,
-      behavior: "smooth",
-    });
+  const categories = useMemo(
+    () => ["All", ...menu_list.map((item) => item.menu_name)],
+    []
+  );
+
+  const stepCategory = (direction) => {
+    const currentIndex = categories.indexOf(category);
+    const safeIndex = currentIndex === -1 ? 0 : currentIndex;
+    const nextIndex =
+      (safeIndex + direction + categories.length) % categories.length;
+    const nextCategory = categories[nextIndex];
+    setcategory(nextCategory);
+
+    if (nextCategory === "All") {
+      railRef.current?.scrollTo({ left: 0, behavior: "smooth" });
+    } else {
+      const targetBtn = railRef.current?.querySelector(
+        `[data-category="${CSS.escape(nextCategory)}"]`
+      );
+      targetBtn?.scrollIntoView({
+        behavior: "smooth",
+        inline: "center",
+        block: "nearest",
+      });
+    }
   };
 
   return (
@@ -42,20 +61,22 @@ const Explore = ({ category, setcategory }) => {
           subtitle="Choose a signature category below to filter dishes, or browse the complete kitchen selection."
           action={
             <div className="explore-header-controls">
-              <div className="explore-scroll-arrows" aria-label="Scroll categories">
+              <div className="explore-scroll-arrows" aria-label="Cycle categories">
                 <button
                   type="button"
                   className="explore-arrow-btn"
-                  onClick={() => scrollRail(-1)}
-                  aria-label="Scroll categories left"
+                  onClick={() => stepCategory(-1)}
+                  aria-label="Previous category"
+                  title="Previous category"
                 >
                   <FiChevronLeft />
                 </button>
                 <button
                   type="button"
                   className="explore-arrow-btn"
-                  onClick={() => scrollRail(1)}
-                  aria-label="Scroll categories right"
+                  onClick={() => stepCategory(1)}
+                  aria-label="Next category"
+                  title="Next category"
                 >
                   <FiChevronRight />
                 </button>
@@ -93,6 +114,7 @@ const Explore = ({ category, setcategory }) => {
                   type="button"
                   role="tab"
                   aria-selected={isActive}
+                  data-category={item.menu_name}
                   onClick={() =>
                     setcategory((prev) =>
                       prev === item.menu_name ? "All" : item.menu_name

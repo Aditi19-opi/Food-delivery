@@ -270,8 +270,9 @@
     border-radius: var(--radius-lg);
   }
 
-  .explore-scroll-arrows {
-    display: none;
+  .explore-arrow-btn {
+    width: 32px;
+    height: 32px;
   }
 
   .explore-menu-list-item {
