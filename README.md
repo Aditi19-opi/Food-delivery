@@ -1,243 +1,188 @@
-# Food Delivery Full Stack Project
+# Tomato — Full-Stack Food Delivery Platform
 
-This repository contains a complete food ordering platform with three apps:
+A multi-app food ordering, fulfillment, and kitchen operations platform consisting of three decoupled services:
 
-1. Customer web app (React + Vite)
-2. Admin dashboard (React + Vite)
-3. Backend API server (Node.js + Express + MongoDB + Stripe)
+1. **Customer Storefront** (`/` — React 19 + Vite)
+2. **Admin Operations Console** (`/admin` — React 19 + Vite)
+3. **Backend REST API** (`/backend` — Node.js + Express 5 + MongoDB + Stripe)
 
-## Project Description
+---
 
-This project is a full stack food delivery application where customers can browse a menu, add items to cart, authenticate, and place orders through a Stripe-powered checkout flow. It also includes an admin dashboard for restaurant-side operations such as adding and removing menu items, viewing incoming orders, and updating delivery status.
+## Key Features & Screens
 
-The system is split into independent frontend, admin, and backend services so each part can be developed and deployed separately. The backend exposes REST APIs, manages authentication with JWT, stores data in MongoDB, and serves uploaded food images.
+### Customer Storefront (`src/`)
+| Route | Screen | Highlights |
+| :--- | :--- | :--- |
+| `/` | **Home** | Hero banner, kitchen highlights, cuisine quick-jump rail (`Explore`), **Chef's Signature Picks**, `FREE12` promo banner, 3-step delivery workflow, and mobile companion section |
+| `/menu`, `/menu/:category` | **Menu** | Dark editorial header, sticky filter sidebar (cuisine categories with live counts, meal mood chips, max price slider, Saved/In-Basket toggles), Grid & Compact List views, keyword search, sorting, active filter chips, pagination, and floating sticky mini-basket bar |
+| `/dish/:id` | **Dish Detail** | Full dish photography, breadcrumb trail, prep time / calorie / portion estimates, basket stepper, favorite toggle, and related dishes in the same category |
+| `/favorites` | **Saved Dishes** | Persistent shortlist (`localStorage`), combined menu value, bulk "Add Missing to Basket", and quick-view modal |
+| `/offers` | **Deals & Offers** | Active `FREE12` ($10 off) promo card with one-click copy, dynamic one-click **Meal Combo Bundles**, and **Chef Picks Under $16** |
+| `/contact` | **Contact Us** | Live support command banner, visual topic selector tiles, 500-char inquiry studio with generated ticket IDs, flagship kitchen hub card, and category-filterable FAQ drawer |
+| `/cart` | **Your Basket** | Line-item quantity controls, `FREE12` promo code discount, and order summary |
+| `/order` | **Delivery & Checkout** | 3-step checkout progress, delivery address form, and Stripe Checkout redirect |
+| `/verify` | **Payment Verification** | Stripe session confirmation and automatic order redirect |
+| `/myorders` | **My Orders** | Order history with live 3-stage fulfillment tracker (`Food Processing` → `Out for Delivery` → `Delivered`) |
+
+### Admin Operations Console (`admin/`)
+| Route | Screen | Highlights |
+| :--- | :--- | :--- |
+| `/` | **Overview** | Operations hub linking to Dish Studio, Menu Catalog, Orders, Analytics, and Settings |
+| `/add` | **Add Items** | Publish new dishes with image upload (`multipart/form-data`), category, description, and pricing |
+| `/list` | **Menu Catalog** | Paginated catalog table with KPI summary cards and item removal |
+| `/orders` | **Customer Orders** | Order queue with delivery details, revenue KPIs, and live status updates |
+| `/analytics` | **Kitchen Analytics** | Live gross revenue, average order value, fulfillment pipeline breakdown, top ordered dishes, and category catalog vs. demand bars |
+| `/settings` | **Kitchen Settings** | Configurable storefront profile, delivery fee defaults, promo code, and dispatch toggles persisted in `localStorage` (`tomato_admin_settings`) |
+| `/verify` | **Verification** | Payment verification status view |
+
+---
 
 ## Tech Stack
 
-- Frontend: React, React Router, Axios, React Hook Form, React Icons
-- Admin: React, React Router, Axios, React Toastify
-- Backend: Node.js, Express, MongoDB (Mongoose), JWT auth, Multer, Stripe
-- Tooling: Vite, ESLint
+- **Customer Storefront**: React 19, React Router v7, Axios, React Hook Form, React Icons, Vite 7
+- **Admin Console**: React 19, React Router v7, Axios, React Toastify, Vite 8
+- **Backend API**: Node.js, Express 5, MongoDB (Mongoose 9), JWT (`jsonwebtoken`), `bcrypt`, `validator`, Multer, Stripe
+
+---
 
 ## Project Structure
 
 ```text
-react-app/
-|-- src/                     # Customer app source code
-|-- public/                  # Customer app public assets
-|-- admin/                   # Admin app (separate Vite app)
-|   |-- src/
-|   |-- public/
-|   `-- package.json
-|-- backend/                 # Express API server
-|   |-- config/
-|   |-- controllers/
-|   |-- middleware/
-|   |-- models/
-|   |-- routes/
-|   |-- uploads/
-|   `-- package.json
-`-- package.json             # Customer app package
+food-delivery/
+├── src/                        # Customer storefront source
+│   ├── assets/                 # Dish images, icons, and menu metadata
+│   ├── components/             # Navbar, Header, Explore, HomeShowcase, FoodItem, DishModal, LoginPopup, Footer, UI primitives
+│   ├── pages/                  # Home, Menu, DishDetail, Favorites, Offers, Contact, Cart, PlaceOrder, Verify, Order
+│   └── utils/                  # Shared dish image & metadata helpers
+├── public/                     # Storefront static assets & favicon
+├── admin/                      # Admin console (independent Vite app)
+│   ├── src/
+│   │   ├── components/         # Navbar, SideBar, custom SVG Icons
+│   │   └── pages/              # Add, List, Order, Analytics, Settings, Verify
+│   └── package.json
+├── backend/                    # Express API server
+│   ├── config/db.js            # MongoDB connection (MONGO_URI)
+│   ├── controllers/            # userController, foodController, cartController, orderController
+│   ├── middleware/auth.js      # JWT Bearer authentication
+│   ├── models/                 # userModel, foodmodel, ordermodel
+│   ├── routes/                 # userRoute, foodRoute, cartRoute, orderRoute
+│   ├── uploads/                # Uploaded dish imagery served at /images
+│   └── test.rest               # Sample HTTP requests
+└── package.json                # Customer storefront package
 ```
 
-## Architecture Overview
-
-- Customer app runs on `http://localhost:5173` (Vite default).
-- Admin app runs on `http://localhost:5174` (or next available Vite port).
-- Backend API runs on `http://localhost:3000`.
-- Customer and admin apps communicate with backend REST endpoints.
-- Images are served from backend static route: `/images`.
-- Checkout is created via Stripe Checkout Sessions.
+---
 
 ## Prerequisites
 
-- Node.js 18+ (Node.js 20+ recommended)
-- npm 9+
-- MongoDB Atlas (or local MongoDB)
-- Stripe account and secret key for checkout
+- **Node.js** 18+ (20+ recommended)
+- **npm** 9+
+- **MongoDB** (Atlas or local instance)
+- **Stripe** secret key for checkout sessions
 
-## Setup Instructions
+---
 
-Install dependencies for all three apps.
+## Installation & Environment Setup
+
+### 1. Install dependencies for all three apps
 
 ```bash
-# customer app
-cd react-app
+# Customer storefront (root)
 npm install
 
-# admin app
+# Admin console
 cd admin
 npm install
 
-# backend app
+# Backend API
 cd ../backend
 npm install
 ```
 
-## Environment Variables
+### 2. Configure environment variables
 
-Create a `.env` file in `backend/` with:
-
+**Root storefront `.env`** and **`admin/.env`**:
 ```env
+VITE_API_URL=http://localhost:3000
+```
+
+**Backend `backend/.env`**:
+```env
+MONGO_URI=your_mongodb_connection_string
 JWT_SECRET=your_jwt_secret
 STRIPE_SECRET_KEY=your_stripe_secret_key
-MONGODB_URI=your_mongodb_connection_string
 PORT=3000
-FRONTEND_URL=http://localhost:5173
 ```
 
-Important notes:
+> **Note:** `backend/controllers/orderController.js` currently points Stripe's `success_url` / `cancel_url` to `http://localhost:5174`. Update this to match your running storefront URL (e.g. via an environment variable) when deploying.
 
-- The current codebase uses a hardcoded MongoDB URI in `backend/config/db.js`.
-- The current codebase uses a hardcoded frontend URL (`http://localhost:5174`) in `backend/controllers/orderController.js` for Stripe success/cancel redirects.
-- For production-safe setup, move both values to environment variables.
+---
 
-## Running The Project
+## Running Locally
 
-Use three terminals.
-
-### 1) Start backend
+Start each service in its own terminal:
 
 ```bash
-cd react-app/backend
+# 1) Backend API (default: http://localhost:3000)
+cd backend
+npm run dev
+
+# 2) Customer Storefront (default: http://localhost:5173)
+npm run dev
+
+# 3) Admin Console (default: http://localhost:5174)
+cd admin
 npm run dev
 ```
 
-Backend starts on port `3000`.
-
-### 2) Start customer app
-
-```bash
-cd react-app
-npm run dev
-```
-
-Customer app starts on port `5173` (default).
-
-### 3) Start admin app
-
-```bash
-cd react-app/admin
-npm run dev
-```
-
-Admin app usually starts on port `5174` if `5173` is already in use.
+---
 
 ## Available Scripts
 
-### Customer app (`/`)
+### Customer Storefront (`/`)
+- `npm run dev` — Start Vite development server
+- `npm run build` — Build production bundle into `dist/`
+- `npm run preview` — Preview production bundle locally
+- `npx eslint src` — Lint customer storefront source files
 
-- `npm run dev`: Start Vite dev server
-- `npm run build`: Build production bundle
-- `npm run preview`: Preview production build
-- `npm run lint`: Run ESLint
+### Admin Console (`/admin`)
+- `npm run dev` — Start Vite development server
+- `npm run build` — Build production bundle into `admin/dist/`
+- `npm run preview` — Preview admin production bundle
+- `npm run lint` — Lint admin source files
 
-### Admin app (`/admin`)
+### Backend API (`/backend`)
+- `npm run dev` — Start API server with `nodemon`
+- `npm run start` — Start API server with `node`
 
-- `npm run dev`: Start Vite dev server
-- `npm run build`: Build production bundle
-- `npm run preview`: Preview production build
-- `npm run lint`: Run ESLint
-
-### Backend app (`/backend`)
-
-- `npm run dev`: Start server with nodemon
-- `npm run start`: Start server with node
-
-## Core Features
-
-### Customer App
-
-- Browse food items
-- Add/remove items in cart
-- Register/login with JWT
-- Place order and pay via Stripe checkout
-- View order history
-
-### Admin App
-
-- Add food items with image upload
-- List all food items
-- Remove food items
-- View all orders
-- Update order status
-
-### Backend API
-
-- User authentication (`/api/user`)
-- Food CRUD-like operations (`/api/food`)
-- Cart operations (`/api/cart`)
-- Order placement and status updates (`/api/order`)
+---
 
 ## API Endpoints
 
-Base URL: `http://localhost:3000`
+Base URL: `http://localhost:3000` (static dish images served from `/images/<filename>`).
 
-### User Routes
+| Group | Method & Path | Auth | Description |
+| :--- | :--- | :---: | :--- |
+| **User** | `POST /api/user/register` | — | Register account & receive JWT |
+| | `POST /api/user/login` | — | Authenticate & receive JWT |
+| **Food** | `GET /api/food/list` | — | List all menu items |
+| | `POST /api/food/add` | — | Upload dish image (`multipart/form-data`) & create item |
+| | `POST /api/food/remove` | — | Delete menu item by ID |
+| **Cart** | `POST /api/cart/get` | Bearer JWT | Fetch user's saved cart |
+| | `POST /api/cart/add` | Bearer JWT | Increment item quantity in cart |
+| | `POST /api/cart/remove` | Bearer JWT | Decrement item quantity in cart |
+| **Order** | `POST /api/order/place` | Bearer JWT | Create order & Stripe Checkout session |
+| | `POST /api/order/verify` | — | Verify Stripe payment callback |
+| | `POST /api/order/userorder` | Bearer JWT | Fetch logged-in user's orders |
+| | `GET /api/order/list` | — | List all orders for Admin Console |
+| | `POST /api/order/status` | — | Update fulfillment status |
 
-- `POST /api/user/register`
-- `POST /api/user/login`
+You can also inspect sample requests in [backend/test.rest](backend/test.rest).
 
-### Food Routes
+---
 
-- `POST /api/food/add` (multipart form-data with image)
-- `GET /api/food/list`
-- `POST /api/food/remove`
+## Security & Production Notes
 
-### Cart Routes (auth required)
-
-- `POST /api/cart/add`
-- `POST /api/cart/remove`
-- `POST /api/cart/get`
-
-### Order Routes
-
-- `POST /api/order/place` (auth required)
-- `POST /api/order/verify`
-- `POST /api/order/userOrder` (auth required)
-- `GET /api/order/list`
-- `POST /api/order/status`
-
-You can use `backend/test.rest` to test a subset of endpoints.
-
-## Build For Production
-
-```bash
-# customer
-cd react-app
-npm run build
-
-# admin
-cd admin
-npm run build
-```
-
-Backend production start:
-
-```bash
-cd react-app/backend
-npm run start
-```
-
-## Security And Deployment Notes
-
-- Do not commit real database credentials or API keys.
-- Move hardcoded config values into environment variables.
-- Restrict CORS to trusted frontend/admin origins in production.
-- Use HTTPS in production for all services.
-- Configure proper MongoDB user roles and network access.
-
-## Troubleshooting
-
-- If frontend cannot fetch data, check backend is running on port `3000`.
-- If image URLs break, confirm backend `/images` static route and `backend/uploads` files.
-- If checkout fails, verify `STRIPE_SECRET_KEY` and order payload.
-- If auth fails, verify `JWT_SECRET` and token in `Authorization: Bearer <token>` header.
-
-## Future Improvements
-
-- Centralize API base URLs using env variables in frontend/admin.
-- Add backend request validation and global error middleware.
-- Add role-based admin authorization.
-- Add tests (unit + integration) for API and UI.
-- Add CI pipeline for lint/build/test.
+- Never commit real `.env` files, MongoDB URIs, JWT secrets, or Stripe keys.
+- Restrict `cors()` in `backend/server.js` to trusted storefront and admin origins in production.
+- Add role-based authentication middleware to admin-only routes (`/api/food/add`, `/api/food/remove`, `/api/order/list`, `/api/order/status`) before public deployment.
