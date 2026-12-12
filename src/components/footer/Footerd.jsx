@@ -17,15 +17,15 @@ const Footerd = () => {
               real-time order updates.
             </p>
             <div className="footer-social-icons">
-              <a href="#footer" aria-label="Facebook">
+              <Link to="/contact" aria-label="Facebook">
                 <img src={assets.facebook_icon} alt="Facebook" />
-              </a>
-              <a href="#footer" aria-label="Twitter">
+              </Link>
+              <Link to="/contact" aria-label="Twitter">
                 <img src={assets.twitter_icon} alt="Twitter" />
-              </a>
-              <a href="#footer" aria-label="LinkedIn">
+              </Link>
+              <Link to="/contact" aria-label="LinkedIn">
                 <img src={assets.linkedin_icon} alt="LinkedIn" />
-              </a>
+              </Link>
             </div>
           </div>
 
@@ -36,13 +36,22 @@ const Footerd = () => {
                 <Link to="/">Home</Link>
               </li>
               <li>
-                <a href="#explore-menu">Menu Categories</a>
+                <Link to="/menu">Full Menu</Link>
+              </li>
+              <li>
+                <Link to="/favorites">Saved Dishes</Link>
               </li>
               <li>
                 <Link to="/cart">Your Basket</Link>
               </li>
               <li>
                 <Link to="/myorders">Order History</Link>
+              </li>
+              <li>
+                <Link to="/mobile-app">Mobile App</Link>
+              </li>
+              <li>
+                <Link to="/contact">Contact Us</Link>
               </li>
             </ul>
           </div>
@@ -56,7 +65,7 @@ const Footerd = () => {
               </li>
               <li>
                 <FiMail />
-                <span>contact@tomato.com</span>
+                <Link to="/contact">contact@tomato.com</Link>
               </li>
               <li>
                 <FiMapPin />

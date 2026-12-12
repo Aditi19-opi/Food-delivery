@@ -160,6 +160,11 @@
   background: var(--brand-primary-soft);
 }
 
+.navbar-fav-btn.is-current {
+  border-color: var(--brand-primary);
+  box-shadow: 0 0 0 3px var(--brand-primary-ring);
+}
+
 .navbar-fav-btn.has-saved svg {
   fill: var(--brand-primary);
 }

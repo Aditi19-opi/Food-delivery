@@ -5,12 +5,16 @@ import Add from "./pages/add/Add";
 import List from "./pages/list/List";
 import Order from "./pages/orders/Order";
 import Verify from "./pages/verify/Verify";
+import Analytics from "./pages/analytics/Analytics";
+import Settings from "./pages/settings/Settings";
 import { ToastContainer } from "react-toastify";
 import {
   ArrowRightIcon,
+  ChartIcon,
   ListIcon,
   PackageIcon,
   PlusCircleIcon,
+  SettingsIcon,
 } from "./components/Icons";
 
 const AdminHome = () => (
@@ -68,6 +72,34 @@ const AdminHome = () => (
           Manage Orders <ArrowRightIcon />
         </span>
       </Link>
+
+      <Link to="/analytics" className="admin-overview-card">
+        <span className="admin-kpi-icon">
+          <ChartIcon />
+        </span>
+        <h2>Kitchen Analytics</h2>
+        <p>
+          Track gross revenue, fulfillment pipeline stages, top ordered dishes,
+          and category demand.
+        </p>
+        <span className="admin-overview-cta">
+          View Analytics <ArrowRightIcon />
+        </span>
+      </Link>
+
+      <Link to="/settings" className="admin-overview-card">
+        <span className="admin-kpi-icon">
+          <SettingsIcon />
+        </span>
+        <h2>Kitchen Settings</h2>
+        <p>
+          Configure kitchen contact info, delivery fee defaults, promo codes,
+          and dispatch preferences.
+        </p>
+        <span className="admin-overview-cta">
+          Open Settings <ArrowRightIcon />
+        </span>
+      </Link>
     </div>
   </div>
 );
@@ -86,6 +118,8 @@ function App() {
             <Route path="/add" element={<Add url={url} />} />
             <Route path="/list" element={<List url={url} />} />
             <Route path="/orders" element={<Order url={url} />} />
+            <Route path="/analytics" element={<Analytics url={url} />} />
+            <Route path="/settings" element={<Settings />} />
             <Route path="/verify" element={<Verify url={url} />} />
             <Route path="*" element={<AdminHome />} />
           </Routes>

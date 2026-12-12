@@ -3,9 +3,11 @@ import "./DishModal.css";
 import { assets } from "../../assets/frontend_assets/assets";
 import { StoreContext } from "../context/StoreContext";
 import { Link } from "react-router-dom";
+import { resolveDishImage } from "../../utils/dishHelpers";
 import {
   FiArrowRight,
   FiClock,
+  FiExternalLink,
   FiHeart,
   FiMinus,
   FiPlus,
@@ -30,17 +32,7 @@ const DishModal = ({ dish, onClose }) => {
 
   const quantity = cartItem[dish._id] || 0;
   const favorited = isFavorite(dish._id);
-
-  const imgSrc = (() => {
-    if (!dish.image) return assets.logo;
-    if (
-      typeof dish.image === "string" &&
-      (dish.image.startsWith("http") || dish.image.startsWith("/"))
-    ) {
-      return dish.image;
-    }
-    return `${url}/images/${dish.image}`;
-  })();
+  const imgSrc = resolveDishImage(dish.image, url);
 
   return (
     <div
@@ -107,6 +99,14 @@ const DishModal = ({ dish, onClose }) => {
               <FiShield />
               <span>Instant basket sync</span>
             </div>
+            <Link
+              to={`/dish/${dish._id}`}
+              className="dish-modal-detail-link"
+              onClick={onClose}
+            >
+              <span>Full dish page</span>
+              <FiExternalLink />
+            </Link>
           </div>
 
           <div className="dish-modal-actions">

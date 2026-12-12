@@ -15,8 +15,26 @@ import {
   FiHeart,
 } from "react-icons/fi";
 
+const NAV_LINKS = [
+  { to: "/", label: "Home", match: (p) => p === "/" },
+  {
+    to: "/menu",
+    label: "Menu",
+    match: (p) => p.startsWith("/menu") || p.startsWith("/dish"),
+  },
+  {
+    to: "/mobile-app",
+    label: "Mobile App",
+    match: (p) => p === "/mobile-app",
+  },
+  {
+    to: "/contact",
+    label: "Contact Us",
+    match: (p) => p === "/contact",
+  },
+];
+
 const Navbar = ({ setshowLogin }) => {
-  const [menu, setmenu] = useState("home");
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -48,12 +66,14 @@ const Navbar = ({ setshowLogin }) => {
   const subtotal = getTotalCartAmount();
   const hasItems = subtotal > 0 || totalItems > 0;
   const savedCount = favorites?.length || 0;
-  const showSectionLinks = !["/cart", "/order"].includes(location.pathname);
+  const isCheckoutFlow = ["/cart", "/order"].includes(location.pathname);
 
   const handleSearchJump = () => {
     setMobileOpen(false);
-    if (location.pathname !== "/") {
-      navigate("/");
+    const hasMenuOnPage =
+      location.pathname === "/" || location.pathname.startsWith("/menu");
+    if (!hasMenuOnPage) {
+      navigate("/menu");
       setTimeout(() => triggerSearchFocus(), 120);
     } else {
       triggerSearchFocus();
@@ -74,10 +94,7 @@ const Navbar = ({ setshowLogin }) => {
           <Link
             to="/"
             className="navbar-brand"
-            onClick={() => {
-              setmenu("home");
-              setMobileOpen(false);
-            }}
+            onClick={() => setMobileOpen(false)}
           >
             <img src={assets.logo} alt="Tomato" className="logo" />
             <span className="brand-live-pill" aria-hidden="true">
@@ -88,44 +105,21 @@ const Navbar = ({ setshowLogin }) => {
         </div>
 
         <nav aria-label="Primary" className="navbar-center">
-          {showSectionLinks && (
+          {!isCheckoutFlow && (
             <ul className="navbar-menu">
-              <li>
-                <Link
-                  to="/"
-                  onClick={() => setmenu("home")}
-                  className={`nav-link ${menu === "home" ? "active" : ""}`}
-                >
-                  Home
-                </Link>
-              </li>
-              <li>
-                <a
-                  href="#explore-menu"
-                  onClick={() => setmenu("menu")}
-                  className={`nav-link ${menu === "menu" ? "active" : ""}`}
-                >
-                  Menu
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#app-download"
-                  onClick={() => setmenu("mobile app")}
-                  className={`nav-link ${menu === "mobile app" ? "active" : ""}`}
-                >
-                  Mobile App
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#footer"
-                  onClick={() => setmenu("contact us")}
-                  className={`nav-link ${menu === "contact us" ? "active" : ""}`}
-                >
-                  Contact Us
-                </a>
-              </li>
+              {NAV_LINKS.map((item) => {
+                const active = item.match(location.pathname);
+                return (
+                  <li key={item.to}>
+                    <Link
+                      to={item.to}
+                      className={`nav-link ${active ? "active" : ""}`}
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                );
+              })}
             </ul>
           )}
         </nav>
@@ -141,20 +135,20 @@ const Navbar = ({ setshowLogin }) => {
             <FiSearch />
           </button>
 
-          <button
-            type="button"
+          <Link
+            to="/favorites"
             className={`navbar-icon-btn navbar-fav-btn ${
               savedCount > 0 ? "has-saved" : ""
-            }`}
-            onClick={handleSearchJump}
+            } ${location.pathname === "/favorites" ? "is-current" : ""}`}
             aria-label={`Saved dishes (${savedCount})`}
-            title="View menu & saved dishes"
+            title="Saved dishes"
+            onClick={() => setMobileOpen(false)}
           >
             <FiHeart />
             {savedCount > 0 && (
               <span className="icon-mini-badge tabular-nums">{savedCount}</span>
             )}
-          </button>
+          </Link>
 
           <Link
             to="/cart"
@@ -199,6 +193,12 @@ const Navbar = ({ setshowLogin }) => {
                     <span>My Orders</span>
                   </Link>
                 </li>
+                <li>
+                  <Link to="/favorites" className="dropdown-item">
+                    <FiHeart />
+                    <span>Saved Dishes</span>
+                  </Link>
+                </li>
                 <li className="dropdown-divider" aria-hidden="true" />
                 <li>
                   <button
@@ -214,7 +214,7 @@ const Navbar = ({ setshowLogin }) => {
             </div>
           )}
 
-          {showSectionLinks && (
+          {!isCheckoutFlow && (
             <button
               type="button"
               className="mobile-menu-toggle"
@@ -228,48 +228,28 @@ const Navbar = ({ setshowLogin }) => {
         </div>
       </div>
 
-      {showSectionLinks && mobileOpen && (
+      {!isCheckoutFlow && mobileOpen && (
         <div className="mobile-drawer">
+          {NAV_LINKS.map((item) => {
+            const active = item.match(location.pathname);
+            return (
+              <Link
+                key={item.to}
+                to={item.to}
+                onClick={() => setMobileOpen(false)}
+                className={active ? "active" : ""}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
           <Link
-            to="/"
-            onClick={() => {
-              setmenu("home");
-              setMobileOpen(false);
-            }}
-            className={menu === "home" ? "active" : ""}
+            to="/favorites"
+            onClick={() => setMobileOpen(false)}
+            className={location.pathname === "/favorites" ? "active" : ""}
           >
-            Home
+            Saved Dishes ({savedCount})
           </Link>
-          <a
-            href="#explore-menu"
-            onClick={() => {
-              setmenu("menu");
-              setMobileOpen(false);
-            }}
-            className={menu === "menu" ? "active" : ""}
-          >
-            Explore Menu
-          </a>
-          <a
-            href="#app-download"
-            onClick={() => {
-              setmenu("mobile app");
-              setMobileOpen(false);
-            }}
-            className={menu === "mobile app" ? "active" : ""}
-          >
-            Mobile App
-          </a>
-          <a
-            href="#footer"
-            onClick={() => {
-              setmenu("contact us");
-              setMobileOpen(false);
-            }}
-            className={menu === "contact us" ? "active" : ""}
-          >
-            Contact Us
-          </a>
           <button
             type="button"
             className="mobile-drawer-search"

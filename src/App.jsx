@@ -1,6 +1,11 @@
 import { Link, Route, Routes, useLocation } from "react-router-dom";
 import Navbar from "./components/navbar/Navbar";
 import Home from "./pages/home/Home";
+import Menu from "./pages/menu/Menu";
+import Favorites from "./pages/favorites/Favorites";
+import DishDetail from "./pages/dish/DishDetail";
+import MobileApp from "./pages/mobileapp/MobileApp";
+import Contact from "./pages/contact/Contact";
 import Cart from "./pages/cart/Cart";
 import PlaceOrder from "./pages/placeorder/PlaceOrder";
 import Footerd from "./components/footer/Footerd";
@@ -30,6 +35,12 @@ function App() {
         <Navbar setshowLogin={setshowLogin} />
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/menu" element={<Menu />} />
+          <Route path="/menu/:category" element={<Menu />} />
+          <Route path="/favorites" element={<Favorites />} />
+          <Route path="/dish/:id" element={<DishDetail />} />
+          <Route path="/mobile-app" element={<MobileApp />} />
+          <Route path="/contact" element={<Contact />} />
           <Route path="/cart" element={<Cart />} />
           <Route path="/order" element={<PlaceOrder />} />
           <Route path="/verify" element={<Verify />} />

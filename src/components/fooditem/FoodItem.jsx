@@ -2,6 +2,7 @@ import React, { useContext } from "react";
 import "./fooditem.css";
 import { assets } from "../../assets/frontend_assets/assets";
 import { StoreContext } from "../context/StoreContext";
+import { resolveDishImage } from "../../utils/dishHelpers";
 import { FiEye, FiHeart, FiMinus, FiPlus } from "react-icons/fi";
 
 const FoodItem = ({
@@ -24,17 +25,7 @@ const FoodItem = ({
   } = useContext(StoreContext);
   const quantity = cartItem[id] || 0;
   const favorited = isFavorite(id);
-
-  const imgSrc = (() => {
-    if (!image) return assets.logo;
-    if (
-      typeof image === "string" &&
-      (image.startsWith("http") || image.startsWith("/"))
-    ) {
-      return image;
-    }
-    return `${url}/images/${image}`;
-  })();
+  const imgSrc = resolveDishImage(image, url);
 
   return (
     <article
