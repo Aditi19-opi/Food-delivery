@@ -48,7 +48,7 @@ const Footerd = () => {
                 <Link to="/myorders">Order History</Link>
               </li>
               <li>
-                <Link to="/mobile-app">Mobile App</Link>
+                <Link to="/offers">Deals &amp; Offers</Link>
               </li>
               <li>
                 <Link to="/contact">Contact Us</Link>

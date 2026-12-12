@@ -1,32 +1,69 @@
 import React, { useState } from "react";
 import "./contact.css";
+import { Link } from "react-router-dom";
 import {
+  FiArrowRight,
+  FiAward,
   FiCheckCircle,
   FiChevronDown,
   FiClock,
+  FiHelpCircle,
   FiMail,
   FiMapPin,
-  FiMessageSquare,
+  FiPackage,
   FiPhone,
   FiSend,
+  FiTag,
+  FiUsers,
 } from "react-icons/fi";
+
+const TOPICS = [
+  {
+    id: "Order Support",
+    icon: <FiPackage />,
+    title: "Order Support",
+    hint: "Delivery updates or address tweaks",
+  },
+  {
+    id: "Menu & Allergens",
+    icon: <FiHelpCircle />,
+    title: "Menu & Allergens",
+    hint: "Ingredients & dietary prep",
+  },
+  {
+    id: "Group Catering",
+    icon: <FiUsers />,
+    title: "Group Catering",
+    hint: "Office lunches & events",
+  },
+  {
+    id: "Chef Feedback",
+    icon: <FiAward />,
+    title: "Chef Feedback",
+    hint: "Compliments & dish requests",
+  },
+];
 
 const FAQS = [
   {
+    tag: "Orders",
     q: "How do I track an order after Stripe checkout?",
     a: "Open My Orders from your account menu to see real-time status updates across Food Processing, Out for Delivery, and Delivered.",
   },
   {
+    tag: "Promos",
     q: "Which promo codes are currently active?",
-    a: "Apply code FREE12 inside Your Basket to unlock $10 off your order total before proceeding to delivery checkout.",
+    a: "Apply code FREE12 inside Your Basket to deduct $10 from your order total, or check Deals & Offers for one-click meal combos.",
   },
   {
+    tag: "Delivery",
     q: "Can I modify a delivery address after placing an order?",
     a: "Call our kitchen desk directly on +21-232-4678-876 within 5 minutes of placing your order and our dispatch team will update the courier route.",
   },
   {
+    tag: "Orders",
     q: "Do you handle office lunches and group catering?",
-    a: "Yes! Choose Group & Catering in the inquiry form and share your headcount and preferred dishes so our kitchen lead can coordinate.",
+    a: "Yes! Select Group Catering in the topic selector and share your headcount and preferred dishes so our kitchen lead can coordinate.",
   },
 ];
 
@@ -38,17 +75,20 @@ const Contact = () => {
     orderId: "",
     message: "",
   });
-  const [submitted, setSubmitted] = useState(false);
+  const [ticketId, setTicketId] = useState("");
+  const [faqFilter, setFaqFilter] = useState("All");
   const [openFaq, setOpenFaq] = useState(0);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
+    if (name === "message" && value.length > 500) return;
     setForm((prev) => ({ ...prev, [name]: value }));
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    setSubmitted(true);
+    const generated = `TM-${Math.floor(100000 + Math.random() * 900000)}`;
+    setTicketId(generated);
   };
 
   const handleReset = () => {
@@ -59,121 +99,124 @@ const Contact = () => {
       orderId: "",
       message: "",
     });
-    setSubmitted(false);
+    setTicketId("");
   };
 
+  const visibleFaqs =
+    faqFilter === "All" ? FAQS : FAQS.filter((f) => f.tag === faqFilter);
+
   return (
-    <div className="contact-page">
-      <div className="ui-page-hero">
-        <div>
-          <span className="ui-section-eyebrow">Support &amp; Kitchen Desk</span>
-          <h1>Contact Us</h1>
+    <div className="contact-screen">
+      <section className="contact-hero-banner">
+        <div className="contact-hero-left">
+          <span className="contact-live-badge">
+            <span className="contact-live-dot" />
+            Kitchen Support Online • 9:00 AM – 11:00 PM
+          </span>
+          <h1>We’re right here at the kitchen desk</h1>
           <p>
-            Questions about an active order, catering inquiries, or feedback for
-            our chefs? Reach our kitchen support team directly.
+            Need a courier route update, allergen check, or catering quote?
+            Connect with our hospitality &amp; dispatch team directly.
           </p>
-        </div>
-      </div>
 
-      <div className="contact-layout">
-        <div className="contact-info-col">
-          <div className="contact-cards-grid">
-            <div className="contact-info-card">
-              <div className="contact-card-icon">
-                <FiPhone />
-              </div>
-              <h3>Kitchen Dispatch</h3>
-              <p>+21-232-4678-876</p>
-              <span>Fastest for live delivery changes</span>
-            </div>
-
-            <div className="contact-info-card">
-              <div className="contact-card-icon">
-                <FiMail />
-              </div>
-              <h3>Email Support</h3>
-              <p>contact@tomato.com</p>
-              <span>Typical reply within 2 hours</span>
-            </div>
-
-            <div className="contact-info-card">
-              <div className="contact-card-icon">
-                <FiClock />
-              </div>
-              <h3>Daily Kitchen Hours</h3>
-              <p>9:00 AM – 11:00 PM</p>
-              <span>Open 7 days a week</span>
-            </div>
-
-            <div className="contact-info-card">
-              <div className="contact-card-icon">
-                <FiMapPin />
-              </div>
-              <h3>Central Kitchen</h3>
-              <p>221 Culinary Ave, Suite 4</p>
-              <span>Freshly plated &amp; dispatched warm</span>
-            </div>
+          <div className="contact-hero-actions">
+            <a href="tel:+212324678876" className="contact-hero-btn primary">
+              <FiPhone />
+              <span>Call +21-232-4678-876</span>
+            </a>
+            <a
+              href="mailto:contact@tomato.com"
+              className="contact-hero-btn secondary"
+            >
+              <FiMail />
+              <span>contact@tomato.com</span>
+            </a>
+            <Link to="/myorders" className="contact-hero-btn secondary">
+              <FiPackage />
+              <span>Track Orders</span>
+            </Link>
           </div>
-
-          <section className="contact-faq-card" aria-label="Frequently asked questions">
-            <h2>Quick Answers</h2>
-            <div className="faq-list">
-              {FAQS.map((item, idx) => {
-                const isOpen = openFaq === idx;
-                return (
-                  <div className={`faq-item ${isOpen ? "is-open" : ""}`} key={item.q}>
-                    <button
-                      type="button"
-                      className="faq-question"
-                      onClick={() => setOpenFaq(isOpen ? -1 : idx)}
-                      aria-expanded={isOpen}
-                    >
-                      <span>{item.q}</span>
-                      <FiChevronDown />
-                    </button>
-                    {isOpen && <p className="faq-answer">{item.a}</p>}
-                  </div>
-                );
-              })}
-            </div>
-          </section>
         </div>
 
-        <section className="contact-form-card">
-          {submitted ? (
-            <div className="contact-success-state">
-              <div className="contact-success-icon">
+        <div className="contact-sla-grid">
+          <div className="contact-sla-tile">
+            <strong>&lt; 15 min</strong>
+            <span>Live dispatch response</span>
+          </div>
+          <div className="contact-sla-tile">
+            <strong>7 Days</strong>
+            <span>Weekly kitchen hours</span>
+          </div>
+          <div className="contact-sla-tile">
+            <strong>FREE12</strong>
+            <span>Active $10 promo</span>
+          </div>
+        </div>
+      </section>
+
+      <div className="contact-workspace">
+        <section className="contact-studio-card">
+          {ticketId ? (
+            <div className="contact-ticket-success">
+              <div className="ticket-success-icon">
                 <FiCheckCircle />
               </div>
-              <h2>Message Received</h2>
+              <span className="ticket-code-pill tabular-nums">
+                Ticket {ticketId}
+              </span>
+              <h2>Your message is with our desk</h2>
               <p>
-                Thanks, <strong>{form.name}</strong>. Our support desk has logged
-                your <strong>{form.topic}</strong> inquiry and will reply to{" "}
-                <strong>{form.email}</strong> shortly.
+                Thanks, <strong>{form.name}</strong>. We’ve routed your{" "}
+                <strong>{form.topic}</strong> note to our kitchen team and will
+                follow up at <strong>{form.email}</strong>.
               </p>
-              <button
-                type="button"
-                className="ui-btn-primary"
-                onClick={handleReset}
-              >
-                Send Another Message
-              </button>
+              <div className="ticket-success-actions">
+                <button
+                  type="button"
+                  className="ui-btn-primary"
+                  onClick={handleReset}
+                >
+                  Submit Another Inquiry
+                </button>
+                <Link to="/menu" className="ticket-menu-link">
+                  <span>Back to Menu</span>
+                  <FiArrowRight />
+                </Link>
+              </div>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="contact-form">
-              <div className="contact-form-head">
-                <div className="contact-card-icon">
-                  <FiMessageSquare />
-                </div>
-                <div>
-                  <h2>Send a Message</h2>
-                  <p>We read every note from our guests.</p>
-                </div>
+            <form onSubmit={handleSubmit} className="contact-studio-form">
+              <div className="studio-header">
+                <span className="ui-section-eyebrow">Inquiry Studio</span>
+                <h2>Start a conversation</h2>
+                <p>Select a topic below so your message reaches the right lead.</p>
               </div>
 
-              <div className="contact-field-row">
-                <label className="contact-field">
-                  <span>Your Name</span>
+              <div className="topic-tiles-grid" role="radiogroup" aria-label="Inquiry topic">
+                {TOPICS.map((item) => {
+                  const selected = form.topic === item.id;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      className={`topic-tile ${selected ? "is-selected" : ""}`}
+                      onClick={() =>
+                        setForm((prev) => ({ ...prev, topic: item.id }))
+                      }
+                    >
+                      <span className="topic-tile-icon">{item.icon}</span>
+                      <div>
+                        <strong>{item.title}</strong>
+                        <span>{item.hint}</span>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="studio-fields-row">
+                <label className="studio-field">
+                  <span>Full Name</span>
                   <input
                     required
                     type="text"
@@ -184,7 +227,7 @@ const Contact = () => {
                   />
                 </label>
 
-                <label className="contact-field">
+                <label className="studio-field">
                   <span>Email Address</span>
                   <input
                     required
@@ -197,52 +240,124 @@ const Contact = () => {
                 </label>
               </div>
 
-              <div className="contact-field-row">
-                <label className="contact-field">
-                  <span>Topic</span>
-                  <select
-                    name="topic"
-                    value={form.topic}
-                    onChange={handleChange}
-                  >
-                    <option value="Order Support">Order Support</option>
-                    <option value="Menu & Allergens">Menu &amp; Allergens</option>
-                    <option value="Group & Catering">Group &amp; Catering</option>
-                    <option value="Chef Feedback">Chef Feedback</option>
-                  </select>
-                </label>
+              <label className="studio-field">
+                <span>Order Reference (Optional)</span>
+                <input
+                  type="text"
+                  name="orderId"
+                  value={form.orderId}
+                  onChange={handleChange}
+                  placeholder="e.g. #8F3A1C (helps us pull your ticket faster)"
+                />
+              </label>
 
-                <label className="contact-field">
-                  <span>Order # (Optional)</span>
-                  <input
-                    type="text"
-                    name="orderId"
-                    value={form.orderId}
-                    onChange={handleChange}
-                    placeholder="e.g. #8F3A1C"
-                  />
-                </label>
-              </div>
-
-              <label className="contact-field">
-                <span>How can we help?</span>
+              <label className="studio-field">
+                <div className="field-label-split">
+                  <span>Message Details</span>
+                  <small className="tabular-nums">
+                    {form.message.length} / 500
+                  </small>
+                </div>
                 <textarea
                   required
                   rows={5}
                   name="message"
                   value={form.message}
                   onChange={handleChange}
-                  placeholder="Share details about your order, dietary question, or event..."
+                  placeholder="Tell us how our kitchen or courier team can help..."
                 />
               </label>
 
-              <button type="submit" className="contact-submit-btn">
+              <button type="submit" className="studio-submit-btn">
                 <FiSend />
-                <span>Submit Inquiry</span>
+                <span>Send to {form.topic}</span>
               </button>
             </form>
           )}
         </section>
+
+        <aside className="contact-side-column">
+          <div className="kitchen-hub-card">
+            <div className="kitchen-hub-head">
+              <span className="hub-icon">
+                <FiMapPin />
+              </span>
+              <div>
+                <span className="hub-eyebrow">Flagship Kitchen</span>
+                <h3>221 Culinary Ave, Suite 4</h3>
+              </div>
+            </div>
+
+            <div className="kitchen-hub-rows">
+              <div className="hub-row">
+                <FiClock />
+                <div>
+                  <strong>Operating Hours</strong>
+                  <span>Daily • 9:00 AM – 11:00 PM</span>
+                </div>
+              </div>
+              <div className="hub-row">
+                <FiTag />
+                <div>
+                  <strong>Active Kitchen Promo</strong>
+                  <span>
+                    Code <code>FREE12</code> • $10 off in basket
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <Link to="/offers" className="hub-offers-link">
+              <span>View Active Deals &amp; Combos</span>
+              <FiArrowRight />
+            </Link>
+          </div>
+
+          <section className="contact-faq-drawer" aria-label="Quick answers">
+            <div className="faq-drawer-head">
+              <h2>Quick Answers</h2>
+              <div className="faq-filter-pills">
+                {["All", "Orders", "Promos", "Delivery"].map((tag) => (
+                  <button
+                    key={tag}
+                    type="button"
+                    className={faqFilter === tag ? "active" : ""}
+                    onClick={() => {
+                      setFaqFilter(tag);
+                      setOpenFaq(0);
+                    }}
+                  >
+                    {tag}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="faq-drawer-list">
+              {visibleFaqs.map((item, idx) => {
+                const isOpen = openFaq === idx;
+                return (
+                  <div
+                    className={`faq-drawer-item ${isOpen ? "is-open" : ""}`}
+                    key={item.q}
+                  >
+                    <button
+                      type="button"
+                      className="faq-drawer-q"
+                      onClick={() => setOpenFaq(isOpen ? -1 : idx)}
+                      aria-expanded={isOpen}
+                    >
+                      <span className="faq-tag">{item.tag}</span>
+                      <span className="faq-q-text">{item.q}</span>
+                      <FiChevronDown />
+                    </button>
+                    {isOpen && <p className="faq-drawer-a">{item.a}</p>}
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+        </aside>
       </div>
     </div>
   );

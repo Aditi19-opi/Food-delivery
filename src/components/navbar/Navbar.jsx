@@ -23,9 +23,9 @@ const NAV_LINKS = [
     match: (p) => p.startsWith("/menu") || p.startsWith("/dish"),
   },
   {
-    to: "/mobile-app",
-    label: "Mobile App",
-    match: (p) => p === "/mobile-app",
+    to: "/offers",
+    label: "Deals & Offers",
+    match: (p) => p === "/offers",
   },
   {
     to: "/contact",
@@ -70,8 +70,7 @@ const Navbar = ({ setshowLogin }) => {
 
   const handleSearchJump = () => {
     setMobileOpen(false);
-    const hasMenuOnPage =
-      location.pathname === "/" || location.pathname.startsWith("/menu");
+    const hasMenuOnPage = location.pathname.startsWith("/menu");
     if (!hasMenuOnPage) {
       navigate("/menu");
       setTimeout(() => triggerSearchFocus(), 120);

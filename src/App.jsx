@@ -4,7 +4,7 @@ import Home from "./pages/home/Home";
 import Menu from "./pages/menu/Menu";
 import Favorites from "./pages/favorites/Favorites";
 import DishDetail from "./pages/dish/DishDetail";
-import MobileApp from "./pages/mobileapp/MobileApp";
+import Offers from "./pages/offers/Offers";
 import Contact from "./pages/contact/Contact";
 import Cart from "./pages/cart/Cart";
 import PlaceOrder from "./pages/placeorder/PlaceOrder";
@@ -39,7 +39,7 @@ function App() {
           <Route path="/menu/:category" element={<Menu />} />
           <Route path="/favorites" element={<Favorites />} />
           <Route path="/dish/:id" element={<DishDetail />} />
-          <Route path="/mobile-app" element={<MobileApp />} />
+          <Route path="/offers" element={<Offers />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/cart" element={<Cart />} />
           <Route path="/order" element={<PlaceOrder />} />

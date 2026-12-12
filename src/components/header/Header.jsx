@@ -25,12 +25,12 @@ const Header = () => {
             comforting classics cooked fresh to order.
           </p>
           <div className="header-actions">
-            <a href="#explore-menu" className="header-cta-primary">
+            <Link to="/menu" className="header-cta-primary">
               <span>Explore Menu</span>
               <FiArrowRight />
-            </a>
-            <Link to="/cart" className="header-cta-secondary">
-              View Basket
+            </Link>
+            <Link to="/offers" className="header-cta-secondary">
+              Deals &amp; Offers
             </Link>
           </div>
         </div>
